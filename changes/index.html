@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الفروق — نسخة تجريبية لمانجا فلاش</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#09090D" />
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#09090D;color:#EDEDF2;font:16px/1.9 system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right}
+  .pv{background:#1d2433;color:#DCE6F5;font-size:13px;line-height:1.7;padding:8px 14px;text-align:center;border-bottom:1px solid #33405a}
+  main{max-width:900px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:1.55rem;line-height:1.5}
+  h2{font-size:1.1rem;color:#B9B9C6;margin:2.2em 0 .5em}
+  p,li,td,th{color:#C9C9D4}
+  a{color:#7CC7FF;text-decoration:none}
+  table{width:100%;border-collapse:collapse;margin:.8em 0 1.6em;font-size:14px}
+  th,td{border:1px solid #2A2A36;padding:9px 11px;vertical-align:top;text-align:right}
+  th{background:#12121A;color:#EDEDF2;font-weight:600}
+  code{background:#15151F;border:1px solid #26262F;border-radius:6px;padding:1px 5px;font-size:12.5px;direction:ltr;display:inline-block}
+  .ok{color:#7BE0A6}.no{color:#FF9B9B}.mid{color:#FFD28A}
+  .box{border:1px solid #2A2A36;border-radius:14px;padding:14px 18px;background:#101018;margin:1.4em 0}
+  .nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.4em}
+  .nav a{border:1px solid #33405a;border-radius:10px;padding:7px 14px;color:#8FD0FF;font-size:14px}
+</style>
+</head>
+<body>
+<div class="pv">نسخة تجريبية للمراجعة — مفيش أي تغيير على الموقع الرسمي.</div>
+<main>
+  <div class="nav">
+    <a href="../">الصفحة الرئيسية (النسخة الجديدة)</a>
+    <a href="../about/">صفحة «عن الموقع» الجديدة</a>
+    <a href="https://kiraorganization.github.io/universe/">الموقع الرسمي زي ما هو</a>
+  </div>
+
+  <h1>إيه اللي اتغيّر بالظبط</h1>
+  <p>التغييرات كلها في رأس الصفحة (البيانات اللي جوجل بيقراها) وفي نص ظاهر في الصفحة الرئيسية، وصفحة جديدة
+     «عن الموقع». الشكل اللي المستخدم بيشوفه ما اتغيّرش: التطبيق لسه هو هو، والنص الجديد بيختفي أول ما التطبيق يفتح.</p>
+
+  <h2>١. العنوان والوصف</h2>
+  <table>
+    <tr><th style="width:22%">الحقل</th><th style="width:39%">قبل</th><th style="width:39%">بعد</th></tr>
+    <tr><td>العنوان</td><td>مانجا فلاش — قراءة مانهوا ومانها بالعربي</td><td>مانجا فلاش — قراءة مانهوا ومانها بالعربي | KIRA Universe</td></tr>
+    <tr><td>الوصف</td><td>مانجا فلاش: منصة قراءة مانهوا ومانها بالعربي، تعمل على الموبايل والكمبيوتر، مع مكتبة شخصية وقارئ مريح.</td><td>مانجا فلاش (KIRA Universe) موقع قراءة مانهوا ومانها بالعربي: اقرأ الفصول في قارئ مريح، احفظ أعمالك في مكتبتك، وكمّل من آخر فصل. موقع قراءة على الموبايل والكمبيوتر، مش قناة يوتيوب.</td></tr>
+    <tr><td><code>og:site_name</code> / <code>application-name</code></td><td>مانجا فلاش</td><td>مانجا فلاش (زي ما هو — متسق مع الاسم)</td></tr>
+  </table>
+
+  <h2>٢. البيانات المنظمة (JSON-LD)</h2>
+  <p>قبل: عنصرين بس — <code>WebSite</code> و<code>Organization</code>، من غير <code>@id</code>، ومن غير أي وصف
+     أو إشارة إن الموقع مش قناة يوتيوب.</p>
+  <p>بعد: أربع عناصر مترابطة بـ<code>@id</code>:</p>
+  <ul>
+    <li><code>WebSite</code> + <code>publisher</code> بيرجع للـ<code>Organization</code>.</li>
+    <li><code>Organization</code> + <code>description</code> + <code>disambiguatingDescription</code> («موقع قراءة… وليس قناة ملخصات على يوتيوب») + <code>logo</code> كـ<code>ImageObject</code> + <code>founder</code> + <code>parentOrganization</code> (Kira Organization).</li>
+    <li><code>WebPage</code> بيوصّل الصفحة بالموقع والمنظمة.</li>
+    <li><code>CollectionPage</code> + <code>ItemList</code> فيه الـ٢٣ عمل كل واحد كـ<code>Book</code> برابطه.</li>
+  </ul>
+
+  <h2>٣. نص ظاهر في الصفحة الرئيسية</h2>
+  <p>قبل: الصفحة الرئيسية كان فيها <code>&lt;div id="root"&gt;&lt;/div&gt;</code> فاضي. يعني اللي جوجل بيقراه
+     من غير تشغيل جافاسكريبت = صفر كلام. بعد: عنوان رئيسي + شرح الموقع + توضيح إنه موقع قراءة مش قناة +
+     خمس مميزات + قايمة الـ٢٣ عمل بروابطها. التطبيق بيمسح النص ده أول ما يفتح، فالمستخدم بيشوف نفس الشكل.</p>
+
+  <h2>٤. صفحة «عن الموقع»</h2>
+  <p>جديدة على <code>/universe/about/</code>: شرح الموقع، الفرق بينه وبين قناة اليوتيوب اللي بنفس الاسم،
+     إيه اللي جوه، مين اللي عامله، وإزاي تقرأ. مع <code>AboutPage</code> + <code>BreadcrumbList</code>.</p>
+
+  <h2>٥. السايت ماب</h2>
+  <p>سايت ماب <code>/universe/sitemap.xml</code> موجود وفيه الـ٢٤ رابط. بس <code>/robots.txt</code> بتاع الدومين
+     بيشاور على السايت ماب بتاع الجذر بس، والجذر مش فيه <code>/universe/</code> ولا صفحات الأعمال.
+     المطلوب: إضافة <code>/universe/</code> و<code>/universe/about/</code> لسايت ماب الجذر، أو سطر
+     <code>Sitemap:</code> تاني في <code>robots.txt</code> بيشاور على سايت ماب اليونيفرس.</p>
+
+  <h2>٦. اسم الموقع «GitHub» — ده اللي مش بيتحل من جوه /universe/</h2>
+  <div class="box">
+    <p>جوجل بيدعم اسم الموقع على مستوى <strong>الدومين أو السب-دومين</strong> بس، ومش بيدعمه على مستوى
+       المجلد. ومانجا فلاش شغال في مجلد <code>/universe/</code> تحت <code>kiraorganization.github.io</code>،
+       فجوجل بيروح لاسم الدومين ويطلع «GitHub». ده مش نقص في البيانات المنظمة بتاعتنا، وده سبب إن
+       <code>WebSite</code> اللي موجود بالفعل مش بيغيّر الاسم المعروض.</p>
+    <p>الحل المجاني الوحيد: الموقع يبقى على جذر سب-دومين لوحده (زي <code>something.github.io/</code> من غير
+       مجلد)، وساعتها بيانات <code>WebSite</code> بتبقى مؤهلة. فيه مواقع على <code>github.io</code> جوجل
+       بيعرض لها اسم مخصص فعلًا، بس ده مش مضمون، خصوصًا إن اسم «مانجا فلاش» مستخدم بالفعل لقناة يوتيوب
+       ب١٢ ألف مشترك — وجوجل عادةً مش بيدي نفس الاسم لموقعين مختلفين.</p>
+  </div>
+
+  <h2>٧. حاجات مش في إيدنا</h2>
+  <ul>
+    <li><strong>ملخص الذكاء الاصطناعي فوق النتايج:</strong> مفيش بيانات منظمة بتتحكم فيه. بيتغيّر لما المحتوى
+      والسمعة يتغيّروا، ووقتها.</li>
+    <li><strong>ترتيب النتايج:</strong> جوجل بيقرر بنفسه، مش بنطلب منه.</li>
+    <li><strong>سرعة ظهور التغيير:</strong> من أيام لأسابيع، ومحتاج طلب فحص من Search Console.</li>
+  </ul>
+</main>
+</body>
+</html>
